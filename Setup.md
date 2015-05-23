@@ -1,20 +1,18 @@
-1. build
+1. Build with Apache Maven:
 
-    - `mvn clean install` on the comot-model project
-    - `mvn clean install` on the comot-manager project
+    - run `mvn clean install` at the root of the project
 
-2. install **RabbitMQ** (tested with version 3.4.4) https://www.rabbitmq.com/
+2. Install the message broker [**RabbitMQ**](https://www.rabbitmq.com/) (tested with version 3.4.4)
 
-3. start **information service** 
+3. Start the **Information service**:  
+    - provided as an executable JAR *comot-manager-info-service-mock\target\infoServiceMock.jar*
+    - run with `java -jar infoServiceMock.jar` or as a Linux service using the script TODO LINK
+    - by default binds to port 8080 
 
-    - comot-manager\comot-manager-info-service-mock\target\infoServiceMock.jar
-    - `java -jar infoServiceMock.jar` 
-
-4. start **management system** 
-
-    - comot-manager\comot-manager-ui\target\comot-manager.jar
+4. Start the **Management system** 
+    - provided as an executable JAR *comot-manager-ui\target\comot-manager.jar*
     - `java -jar -XX:MaxPermSize=256m comot-manager.jar -httpPort 8380`
-    - configure IP of static MELA, SALSA, rSYBL, information service, RabbitMQ broker in comot-manager\comot-manager-ui\target\config\application.properties
+    - configure IP of the static MELA, SALSA, rSYBL, information service, RabbitMQ broker in *comot-manager-ui\target\config\application.properties*
 
-5. **(optional)** If you want to use dynamic EPSs in OpenStack
+5. **(optional)** If you want to use the User-managed EPSs in OpenStack
     - information service and RabbitMQ broker must be started on a VM with a public IP
