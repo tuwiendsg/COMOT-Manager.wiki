@@ -23,33 +23,39 @@ There are several possibilities for integration of an Elastic Platform Service (
 **JVM**           |   C  |  D
 **User-Managed**  |   E  |  F
 
-### 1. RabbitMQ Client
+### 1. AMQP Client
 
 To get familiar with the concepts used in AMQP 0.9.1 such as exchange or routing key, see the [guide](https://www.rabbitmq.com/tutorials/amqp-concepts.html).
 
 An adapter may send events to the exchange:
-- name: **EXCHANGE_REQUESTS**
-- routing key: **serviceId.EventType.eventName.groupId** (where EventType has value either "LifeCycleEvent" or "CustomEvent")
+- **EXCHANGE_REQUESTS**, routing key: **serviceId.eventType.eventName.groupId** 
 
-An adapter has at least one exclusive queue. This queue may be bound to following exchanges:  
-- name: **EXCHANGE_LIFE_CYCLE** 
-- routing key: **serviceId.eventName.targetLevel.changeTRUE/FALSE.stateBefore.stateAfter.originId**
+An adapter consumes at least one exclusive queue. This queue may be bound to following exchanges:  
+- **EXCHANGE_LIFE_CYCLE**, routing key: **serviceId.eventName.targetLevel.change.stateBefore.stateAfter.originParticipantId**
+- **EXCHANGE_CUSTOM_EVENT**, routing key: **serviceId.eventName.targetLevel.targetParticipantId**
+- **EXCHANGE_EXCEPTIONS**, routing key: **serviceId.originParticipantId**
 
-- name: **EXCHANGE_CUSTOM_EVENT** 
-- routing key: **serviceId.eventName.targetLevel.targetParticipantId**
+The adapters may use the whole or a part of the routing key to filter the events that they receive.
 
-- name: **EXCHANGE_EXCEPTIONS** 
-- routing key: **serviceId.originId**
+An adapter should start processing events concerning a certain cloud service, after it receives the Custom event EPS_SUPPORT_REQUESTED. It responses with the event EPS_SUPPORT_ASSIGNED. 
 
-- serviceId:
-- : 
-- : 
-- : 
-- : 
-- : 
-aaa
+If an adapter receives a Custom event EPS_SUPPORT_REMOVED, it should stop processing the events concerning the cloud service.    
+
+Meaning of the routing key:
+- **serviceId**: ID of the elastic cloud service.
+- **eventName**: Name of an Lifecycle or Custom event (e.g. CREATED or EPS_SUPPORT_REQUESTED)
+- **targetLevel**: The level of the target group. Possible values: SERVICE, TOPOLOGY, UNIT, INSTANCE.
+- **change**: Whether the event caused a change of the state at the SERVICE level of the cloud service. Possible values: TRUE, FALSE.
+- **stateBefore**: State at the level SERVICE that was before the event was evaluated.
+- **stateAfter**: State at the level SERVICE that is after the evaluation of the event.
+- **originParticipantId**: ID of the participant that produced the event.
+- **targetParticipantId**: ID of the participant, for which the event is intended 
+- **eventType**: Type of the event. Possible values: LifeCycleEvent, CustomEvent.
+- **groupId**: ID of the targeted group.
 
 ### 2. Generic Adapter in Java
+
+
 
 ### 3. External or User-managed EPS
 
