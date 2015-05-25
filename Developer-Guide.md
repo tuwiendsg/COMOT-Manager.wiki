@@ -25,6 +25,30 @@ There are several possibilities for integration of an Elastic Platform Service (
 
 ### 1. RabbitMQ Client
 
+To get familiar with the concepts used in AMQP 0.9.1 such as exchange or routing key, see the [guide](https://www.rabbitmq.com/tutorials/amqp-concepts.html).
+
+An adapter may send events to the exchange:
+- name: **EXCHANGE_REQUESTS**
+- routing key: **serviceId.EventType.eventName.groupId** (where EventType has value either "LifeCycleEvent" or "CustomEvent")
+
+An adapter has at least one exclusive queue. This queue may be bound to following exchanges:  
+- name: **EXCHANGE_LIFE_CYCLE** 
+- routing key: **serviceId.eventName.targetLevel.changeTRUE/FALSE.stateBefore.stateAfter.originId**
+
+- name: **EXCHANGE_CUSTOM_EVENT** 
+- routing key: **serviceId.eventName.targetLevel.targetParticipantId**
+
+- name: **EXCHANGE_EXCEPTIONS** 
+- routing key: **serviceId.originId**
+
+- serviceId:
+- : 
+- : 
+- : 
+- : 
+- : 
+aaa
+
 ### 2. Generic Adapter in Java
 
 ### 3. External or User-managed EPS
