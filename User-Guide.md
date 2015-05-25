@@ -1,5 +1,7 @@
 ## REST API
 
+Generally, the resources can be represented both in JSON or XML format. 
+
 After successfully starting the Management system, the API can be observed as
 - Swagger documentation at [http://localhost:8580/comot/swagger](http://localhost:8580/comot/swagger)
 - WADL at [http://localhost:8580/comot/rest/application.wadl](http://localhost:8580/comot/rest/application.wadl)
