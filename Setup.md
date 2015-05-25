@@ -20,7 +20,7 @@ The management system is designed to be easily integrated with any EPS, but for 
         - b) or as a Linux service using the script *comot-manager-info-service-mock\target\info-service-daemon.sh*
 
 
-4. Start the **Management system** 
+4. Start the **Management system**: 
     - provided as an executable JAR *comot-manager-ui\target\comot-manager.jar*
     - configure IP of the external MELA, SALSA, rSYBL, the Information service, RabbitMQ broker in *comot-manager-ui\target\config\application.properties*
     - run with:
