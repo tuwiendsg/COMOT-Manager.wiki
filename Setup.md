@@ -5,23 +5,27 @@ The management system is designed to be easily integrated with any EPS, but for 
     - run `mvn clean install` at the root of the project
     - note these resulting artifacts in the directory *comot-manager-ui\target* :
         - *comot-manager.jar*: executable JAR with an embedded Tomcat
-        - *config/* : directory containing configuration file
-        - *init/* : directory containing 
+        - *config/application.properties* : configuration file
+        - *config/init/* : directory containing 
      
 2. Install the message broker [**RabbitMQ**](https://www.rabbitmq.com/) (tested with the version 3.4.4)
-    - make sure the [user](https://www.rabbitmq.com/access-control.html) is configured correctly, especially, if not running the broker on localhost :
+    - make sure the [user](https://www.rabbitmq.com/access-control.html) is configured correctly, especially, if the comot-manager is on a different host than the broker:
         - a) allow the default user "guest" to connect remotely, or
         - b) create new user in the broker and 
 
 3. Start the **Information service**:  
     - provided as an executable JAR *comot-manager-info-service-mock\target\infoServiceMock.jar*
-    - run with `java -jar infoServiceMock.jar` or as a Linux service using the script TODO LINK
-    - by default binds to port 8080 
+    - run with:
+        - a) `java -jar infoServiceMock.jar -httpPort 8480` 
+        - b) or as a Linux service using the script *comot-manager-info-service-mock\target\info-service-daemon.sh*
+
 
 4. Start the **Management system** 
     - provided as an executable JAR *comot-manager-ui\target\comot-manager.jar*
-    - `java -jar -XX:MaxPermSize=256m comot-manager.jar -httpPort 8380`
     - configure IP of the external MELA, SALSA, rSYBL, the Information service, RabbitMQ broker in *comot-manager-ui\target\config\application.properties*
+    - run with:
+        - a) `java -jar -XX:MaxPermSize=256m comot-manager.jar -httpPort 8580`
+        - b) or as a Linux service using the script *comot-manager-ui\target\manager-service-daemon.sh*
 
 5. **(optional)** If you want to use the User-managed EPSs in OpenStack
     - information service and RabbitMQ broker must be started on a VM with a public IP
