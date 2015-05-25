@@ -1,8 +1,4 @@
-The management system is designed to be easily integrated with any Elastic Platform Service (EPS), but for the purpose of demonstration we include steps for a sample setup, where we utilize the current EPSs of the CoMoT platform: 
-
-- deployment service [SALSA](https://github.com/tuwiendsg/SALSA)
-- monitoring service [MELA](https://github.com/tuwiendsg/MELA)
-- elasticity controller service [rSYBL](https://github.com/tuwiendsg/rSYBL)
+The management system is designed to be easily integrated with any Elastic Platform Service (EPS), but for the purpose of demonstration we include steps for a sample setup, where we utilize the current EPSs of the CoMoT platform: deployment service [SALSA](https://github.com/tuwiendsg/SALSA), monitoring service [MELA](https://github.com/tuwiendsg/MELA) and elasticity controller service [rSYBL](https://github.com/tuwiendsg/rSYBL)
 
 
 1. Build with Apache Maven:
