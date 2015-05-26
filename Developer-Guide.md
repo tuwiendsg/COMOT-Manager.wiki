@@ -1,29 +1,49 @@
 ## Adding EPSs
 
 
-There are several possibilities for integration of an Elastic Platform Service (EPS) with the management system. An adapter for an EPS can be characterized in 2 dimensions as:
+There are several possibilities for integration of an Elastic Platform Service (EPS) with the management system: 
 
-***
+- **Standalone**: An adapter runs in a standalone process, independent from the management system.
+- **Shared JVM**: An adapter may share the JVM with the management system. For this it must implements an interface and be available at the classpath for the management system's Classloader.
+- **User-Managed EPS**: If an EPS is described as a cloud service e.g. in TOSCA, the entire EPS can be managed withing the management system and be instantiated on demand. However, each instance of an EPS requires at least one VM in a cloud.
 
-- **AMQP**: The adapter can be implemented in any programming language as long as it adheres to the AMQP and to the communication model of the Management system. 
-- **Java**: We provide a generic adapter that requires only implementation of the EPS-specific processor.
+We provide a generic Java adapter that requires only implementation of the EPS-specific processor. Beside that, an adapter can be implemented in any programming language as long as it adheres to the AMQP 0.9.1 and to the communication model of the management system. 
 
-***
+### Generic Java Adapter
 
-- **Standalone**: The adapter runs in an standalone process.
-- **JVM**: An adapter may share the JVM with the Management system. For this it must implements an interface and be available at the classpath for the Management system's Classloader.
-- **User-Managed**: If an EPS is described as a cloud service e.g. in TOSCA, the entire EPS can be managed withing the management system and be instantiated on demand. However, each instance of an EPS requires at least one VM in a cloud.
+1. Implement the [at.ac.tuwien.dsg.comot.m.adapter.general.IProcessor](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/main/java/at/ac/tuwien/dsg/comot/m/adapter/general/IProcessor.java) interface, which allows subscription to events.    
+For sending of events use the provided [at.ac.tuwien.dsg.comot.m.adapter.general.IManager](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/main/java/at/ac/tuwien/dsg/comot/m/adapter/general/IManager.java).    
+(see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/test/java/at/ac/tuwien/dsg/comot/m/adapter/example/SampleProcessor.java) of an EPS-specific processor)
 
-***
+3. Start adapter:
+
+```java     
+// select manager
+Manager manager = context.getBean(PerServiceQueueManager.class);
+// start adapter
+manager.start(epsInstanceId, processor);
+```
+
+The following three sections show the possible approaches to integration in detail:
+
+### 1. Standalone
+
+1. Register the EPS adapter in the management system.
+2. Start the adapter with the returned *participantId / epsInstanceId*
+
+(see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/test/java/at/ac/tuwien/dsg/comot/m/adapter/example/SampleStandalone.java))
+ 
+### 2. Shared JVM
+
+1. Implement the interface [at.ac.tuwien.dsg.comot.m.common.EpsAdapterExternal](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-common/src/main/java/at/ac/tuwien/dsg/comot/m/common/EpsAdapterStatic.java). (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-eps/src/main/java/at/ac/tuwien/dsg/comot/m/cs/adapter/DeploymentAdapterStatic.java))
+2. Make sure the code for the new adapter is at the classpath of the management system.
+3. Register the EPS adapter in the management system. (the same as in the *Standalone*)
+
+### 3. User-managed EPS
 
 
-                  | AMQP | Java
-------------------|:----:|:----:
-**Standalone**    |   A  |  B
-**JVM**           |   C  |  D
-**User-Managed**  |   E  |  F
 
-### 1. AMQP Client
+### AMQP Client
 
 To get familiar with the concepts used in AMQP 0.9.1 such as exchange or routing key, see the [guide](https://www.rabbitmq.com/tutorials/amqp-concepts.html).
 
@@ -53,10 +73,5 @@ Meaning of the routing key:
 - **eventType**: Type of the event. Possible values: LifeCycleEvent, CustomEvent.
 - **groupId**: ID of the targeted group.
 
-### 2. Generic Adapter in Java
-
-1. Implement the [at.ac.tuwien.dsg.comot.m.adapter.general.IProcessor](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/main/java/at/ac/tuwien/dsg/comot/m/adapter/general/IProcessor.java) interface. 
-
-### 3. External or User-managed EPS
 
 ## Analytics
