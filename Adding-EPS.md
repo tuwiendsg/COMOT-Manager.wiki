@@ -1,6 +1,3 @@
-## Adding EPSs
-
-
 There are several possibilities for integration of an Elastic Platform Service (EPS) with the management system: 
 
 - **Standalone**: An adapter runs in a standalone process, independent from the management system.
@@ -19,29 +16,37 @@ For sending of events use the provided [at.ac.tuwien.dsg.comot.m.adapter.general
 
 ```java     
 // select manager
-Manager manager = context.getBean(PerServiceQueueManager.class);
+Manager manager = context.getBean(EpsAdapterManager.class);
 // start adapter
 manager.start(epsInstanceId, processor);
 ```
+
+***
 
 The following three sections show the possible approaches to integration in detail:
 
 ### 1. Standalone
 
-1. Register the EPS adapter in the management system.
-2. Start the adapter with the returned *participantId / epsInstanceId*
+1. Implement the adapter on top of the Generic Java Adapter
+2. Register the EPS adapter in the management system.
+3. Start the adapter with the returned *participantId / epsInstanceId*
 
 (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/test/java/at/ac/tuwien/dsg/comot/m/adapter/example/SampleStandalone.java))
  
 ### 2. Shared JVM
 
-1. Implement the interface [at.ac.tuwien.dsg.comot.m.common.EpsAdapterExternal](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-common/src/main/java/at/ac/tuwien/dsg/comot/m/common/EpsAdapterStatic.java). (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-eps/src/main/java/at/ac/tuwien/dsg/comot/m/cs/adapter/DeploymentAdapterStatic.java))
-2. Make sure the code for the new adapter is at the classpath of the management system.
-3. Register the EPS adapter in the management system. (the same as in the *Standalone*)
+1. Implement the adapter on top of the Generic Java Adapter
+2. Implement the interface [at.ac.tuwien.dsg.comot.m.common.EpsAdapterExternal](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-common/src/main/java/at/ac/tuwien/dsg/comot/m/common/EpsAdapterStatic.java). (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-eps/src/main/java/at/ac/tuwien/dsg/comot/m/cs/adapter/DeploymentAdapterStatic.java))
+3. Make sure the code for the new adapter is at the classpath of the management system.
+4. Register the EPS adapter in the management system. (the same way as in the [Standalone](https://github.com/tuwiendsg/COMOT-Manager/wiki/Developer-Guide#1-standalone))
 
 ### 3. User-managed EPS
+1. Implement the adapter on top of the Generic Java Adapter.
+2. Describe the new EPS in TOSCA. (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/resources/init/mela_user_managed.xml))
+3. Insert the User-managed EPS in the Information service (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-core/src/main/java/at/ac/tuwien/dsg/comot/m/core/spring/AppContextCoreInsertData.java#L194))
+4. Request new instance.
 
-
+***
 
 ### AMQP Client
 
@@ -72,6 +77,3 @@ Meaning of the routing key:
 - **targetParticipantId**: ID of the participant, for which the event is intended 
 - **eventType**: Type of the event. Possible values: LifeCycleEvent, CustomEvent.
 - **groupId**: ID of the targeted group.
-
-
-## Analytics
