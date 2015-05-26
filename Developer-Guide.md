@@ -55,7 +55,7 @@ Meaning of the routing key:
 
 ### 2. Generic Adapter in Java
 
-
+1. Implement the [at.ac.tuwien.dsg.comot.m.adapter.general.IProcessor](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-adapter/src/main/java/at/ac/tuwien/dsg/comot/m/adapter/general/IProcessor.java) interface. 
 
 ### 3. External or User-managed EPS
 
