@@ -9,3 +9,5 @@ After successfully starting the Management system, the API can be observed as
 or for details of the implementation see the package [at.ac.tuwien.dsg.comot.m.ui.service](https://github.com/tuwiendsg/COMOT-Manager/tree/master/comot-manager/comot-manager-ui/src/main/java/at/ac/tuwien/dsg/comot/m/ui/service)
 
 ## Use cases
+
+TODO
