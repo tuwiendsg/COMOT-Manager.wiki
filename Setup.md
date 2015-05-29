@@ -22,7 +22,7 @@ The management system is designed to be easily integrated with any Elastic Platf
         - *config/init/* : directory containing configuration and TOSCA files for the CoMoT EPSs
     - configure the URI of the Information service, as well as the URI and the user of the RabbitMQ broker in *application.properties*
     - A) Start with **custom EPSs**
-        - make sure the adapters for custom EPSs are available TODO wiki devel
+        - follow the [developer guide](https://github.com/tuwiendsg/COMOT-Manager/wiki/Adding-EPS) to provide a custom EPS
         - run with:
             - a) `java -jar -XX:MaxPermSize=256m comot-manager.jar -httpPort 8580`
             - b) or as a Linux service using the script *comot-manager-ui\target\manager-daemon.sh*
