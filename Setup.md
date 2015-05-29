@@ -16,7 +16,7 @@ The management system is designed to be easily integrated with any Elastic Platf
         - b) or as a Linux service using the script *comot-manager-info-service-mock\target\info-daemon.sh*
 
 4. Start the **Management system**: 
-    - note these artifacts in the directory *comot-manager-ui\target* :
+    - noteice these artifacts in the directory *comot-manager-ui\target* :
         - *comot-manager.jar*: executable JAR with an embedded Tomcat
         - *config/application.properties* : configuration file
         - *config/init/* : directory containing configuration and TOSCA files for the CoMoT EPSs
