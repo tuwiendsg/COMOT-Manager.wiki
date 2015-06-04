@@ -36,9 +36,9 @@ The following three sections show the possible approaches to integration in deta
 ### 2. Shared JVM
 
 1. Implement the adapter on top of the Generic Java Adapter
-2. Implement the interface [at.ac.tuwien.dsg.comot.m.common.EpsAdapterExternal](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-common/src/main/java/at/ac/tuwien/dsg/comot/m/common/EpsAdapterStatic.java). (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-eps/src/main/java/at/ac/tuwien/dsg/comot/m/cs/adapter/DeploymentAdapterStatic.java))
+2. Implement the interface [at.ac.tuwien.dsg.comot.m.common.EpsAdapterExternal](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-common/src/main/java/at/ac/tuwien/dsg/comot/m/common/EpsAdapterExternal.java). (see the [example](https://github.com/tuwiendsg/COMOT-Manager/blob/master/comot-manager/comot-manager-eps/src/main/java/at/ac/tuwien/dsg/comot/m/cs/adapter/DeploymentAdapterStatic.java))
 3. Make sure the code for the new adapter is at the classpath of the management system.
-4. Register the EPS adapter in the management system. (the same way as in the [Standalone](https://github.com/tuwiendsg/COMOT-Manager/wiki/Developer-Guide#1-standalone))
+4. Register the EPS adapter in the management system. (the same way as in the [Standalone](https://github.com/tuwiendsg/COMOT-Manager/wiki/Adding-EPS#1-standalone))
 
 ### 3. User-managed EPS
 1. Implement the adapter on top of the Generic Java Adapter.
